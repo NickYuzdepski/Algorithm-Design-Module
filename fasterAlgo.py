@@ -2,10 +2,6 @@ import sys
 
 filename = sys.argv[1]
 
-adj = [[1, 4], [0, 2, 5], [1, 3, 6], [2, 7], [0, 5, 8], [1, 4, 6, 9],
-       [2, 5, 7, 10], [3, 6, 11], [4, 9], [5, 8, 10], [6, 9, 11],
-       [7, 10]]
-
 
 def refine_complete_maze(adj: list[list[int]]):
     """Refine a complete maze M represented by the provided adjacency list.
