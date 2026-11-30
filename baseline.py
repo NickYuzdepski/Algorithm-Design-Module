@@ -1,7 +1,7 @@
 from collections import deque
+import sys
 
-# adj[u] consists of all vertices adjacent to u
-adj = [[3], [4], [5], [0, 4, 6], [1, 3, 5, 7], [2, 4], [3, 7], [4, 6, 8], [7]]
+filename = sys.argv[1]
 
 
 def bfs_distances(adj: list[list[int]], s: int):
@@ -173,3 +173,17 @@ def refine_maze(adj: list[list[int]]):
     backtrack(0, initial_edges)
 
     return best_adj
+
+
+def run_from_file():
+    adj = []
+    with open(filename, "r") as f:
+        for line in f:
+            neighbors = [int(x) for x in line.split()]
+            adj.append(neighbors)
+
+    refined = refine_maze(adj)
+    print("Refined adjacency list for", filename, ":", refined)
+
+
+run_from_file()
